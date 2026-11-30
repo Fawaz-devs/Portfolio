@@ -1,141 +1,126 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Github, Linkedin, Mail, Download, ArrowDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import Image from "next/image"
+import { motion } from "framer-motion"
+import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react"
+import { site } from "@/lib/site"
+
+const facts = [
+  { term: "Based in", value: "Philadelphia, PA" },
+  { term: "Education", value: "B.Tech CSE, JNTUH ’25" },
+  { term: "Currently", value: "Co-founder, Lupyd" },
+  { term: "Looking for", value: "Entry-level SWE roles" },
+]
+
+const ease = [0.22, 1, 0.36, 1] as const
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.6, ease },
+})
 
 export function HeroSection() {
-  const socialLinks = [
-    { icon: Github, href: "https://github.com/Fawaz-devs", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com/in/johndoe", label: "LinkedIn" },
-    { icon: Mail, href: "mailto:mohdfawaz2004@gmail.com", label: "Email" },
-  ]
-
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-16">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-        {/* Text Content */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center lg:text-left"
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-4xl md:text-6xl font-bold mb-6"
-          >
-            Hi, I'm <span className="gradient-text">Mohammed Fawaz Haneef</span>
-          </motion.h1>
+    <section id="top" className="px-4 pb-20 pt-28 sm:px-6 md:pb-28 md:pt-36">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16 [&>*]:min-w-0">
+          <div className="lg:col-span-7">
+            <motion.p {...rise(0)} className="mb-6 text-[15px] text-muted-foreground">
+              <span className="font-medium text-foreground">{site.name}</span>
+              <span className="mx-2 text-border" aria-hidden>/</span>
+              <span className="whitespace-nowrap">Full-stack developer</span>
+            </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8"
-          >
-            Full Stack Developer & UI/UX Enthusiast
-          </motion.p>
+            <motion.h1
+              {...rise(0.06)}
+              className="text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4.25rem]"
+            >
+              I build web apps end to end, <span className="text-primary">interface to inference.</span>
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-lg text-gray-500 dark:text-gray-400 mb-8 max-w-2xl"
-          >
-            Full-Stack Engineer skilled in building end-to-end web applications using React, Node.js, and modern APIs. Experienced with both frontend UI development and backend architecture, including REST/GraphQL, SQL/NoSQL databases, and cloud deployment. 
-            Passionate about clean code, performance, and solving real-world problems.
+            <motion.p {...rise(0.14)} className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Computer Science graduate and co-founder of Lupyd, a privacy-first collaboration platform. I work across
+              the stack — React and TypeScript on the front, FastAPI and PostgreSQL on the back — and build AI tools
+              like ATLAS, a RAG assistant that answers from your own documents.
+            </motion.p>
 
-
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8"
-          ><a href = "/Fawaz_res.pdf" download>
-            <Button size="lg" className="bg-purple-600 hover:bg-purple-700">
-              <Download className="mr-2 h-4 w-4" />
-              Download Resume
-            </Button>
-            </a>
-            <a href = "#projects">
-            <Button variant="outline" size="lg">
-              View My Work
-            </Button>
-            </a>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
-            className="flex gap-4 justify-center lg:justify-start"
-          >
-            {socialLinks.map((social, index) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-purple-100 dark:hover:bg-purple-900 transition-colors duration-200"
+            <motion.div {...rise(0.22)} className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="group inline-flex h-12 items-center gap-2 rounded-md bg-primary px-5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
-                <social.icon className="h-6 w-6 text-gray-600 dark:text-gray-300" />
-              </motion.a>
-            ))}
-          </motion.div>
-        </motion.div>
+                See my work
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </a>
+              <a
+                href={site.resume}
+                download
+                className="inline-flex h-12 items-center gap-2 rounded-md border border-border bg-card px-5 font-medium transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                <Download className="h-4 w-4" aria-hidden />
+                Download résumé
+              </a>
+              <div className="flex items-center gap-1 sm:ml-2">
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  <Github className="h-5 w-5" />
+                </a>
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  <Linkedin className="h-5 w-5" />
+                </a>
+                <a
+                  href={`mailto:${site.email}`}
+                  aria-label="Send me an email"
+                  className="grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  <Mail className="h-5 w-5" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
 
-        {/* Profile Image */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex justify-center lg:justify-end"
-        >
-          <motion.div whileHover={{ scale: 1.05 }} className="relative">
-            <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-purple-200 dark:border-purple-800 shadow-2xl">
-              <Image
-                src="/FAWAZ.jpg?height=320&width=320"
-                alt="Mohammed Fawaz Haneef"
-                width={320}
-                height={320}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-              className="absolute -inset-4 rounded-full border-2 border-dashed border-purple-300 dark:border-purple-700"
+          <motion.figure
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease }}
+            className="relative w-[calc(100%-1rem)] max-w-[20rem] sm:mx-auto sm:max-w-[22rem] lg:col-span-5 lg:mr-0 lg:max-w-[24rem]"
+          >
+            {/* Offset color block — echoes the navy suit and anchors the photo */}
+            <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg sm:translate-x-4 sm:translate-y-4 bg-primary" aria-hidden />
+            <Image
+              src="/FAWAZ.jpg"
+              alt="Mohammed Fawaz Haneef"
+              width={720}
+              height={900}
+              priority
+              className="relative aspect-[4/5] w-full rounded-lg object-cover object-top"
             />
-          </motion.div>
-        </motion.div>
-      </div>
+          </motion.figure>
+        </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-          className="flex flex-col items-center text-gray-400 dark:text-gray-600"
+        <motion.dl
+          {...rise(0.3)}
+          className="mt-20 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 md:mt-24 lg:grid-cols-4"
         >
-          <span className="text-sm mb-2">Scroll Down</span>
-          <ArrowDown className="h-5 w-5" />
-        </motion.div>
-      </motion.div>
+          {facts.map((f) => (
+            <div key={f.term}>
+              <dt className="label mb-2">{f.term}</dt>
+              <dd className="font-medium">{f.value}</dd>
+            </div>
+          ))}
+        </motion.dl>
+      </div>
     </section>
   )
 }

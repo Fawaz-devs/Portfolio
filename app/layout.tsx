@@ -1,48 +1,45 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { MotionProvider } from "@/components/motion-provider"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
-const inter = Inter({ subsets: ["latin"] })
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" })
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
+
+const title = "Mohammed Fawaz Haneef — Full-Stack Developer"
+const description =
+  "Full-stack software engineer and co-founder of Lupyd. Builds with React, TypeScript, FastAPI and PostgreSQL, plus RAG and LLM tools. B.Tech CSE, JNTUH 2025. Based in Philadelphia, PA."
 
 export const metadata: Metadata = {
-  title: "Mohammed Fawaz Haneef - Full Stack Developer",
-  description:
-    "Portfolio of Mohammed Fawaz Haneef, a passionate full-stack developer specializing in React, Next.js, and modern web technologies.",
-  keywords: ["portfolio", "developer", "react", "nextjs", "typescript", "web development"],
+  title,
+  description,
+  keywords: ["Mohammed Fawaz Haneef", "full-stack developer", "React", "Next.js", "FastAPI", "PostgreSQL", "portfolio"],
   authors: [{ name: "Mohammed Fawaz Haneef" }],
-  openGraph: {
-    title: "Mohammed Fawaz Haneef - Full Stack Developer",
-    description: "Portfolio of Mohammed Fawaz Haneef, a passionate full-stack developer",
-    url: "https://johndoe-portfolio.vercel.app",
-    siteName: "Mohammed Fawaz Haneef Portfolio",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mohammed Fawaz Haneef - Full Stack Developer",
-    description: "Portfolio of Mohammed Fawaz Haneef, a passionate full-stack developer",
-  },
-    generator: 'v0.dev'
+  openGraph: { title, description, siteName: "Mohammed Fawaz Haneef", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+      <body className="font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+          <MotionProvider>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            >
+              Skip to content
+            </a>
             <Navbar />
-            <main>{children}</main>
+            <main id="main">{children}</main>
             <Footer />
-          </div>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

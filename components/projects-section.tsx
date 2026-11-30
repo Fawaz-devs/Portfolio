@@ -1,184 +1,184 @@
-"use client"
+import type React from "react"
+import { ArrowUpRight, Github } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import { Reveal } from "@/components/reveal"
+import { ApiVisual, AssistantVisual, AtlasVisual, CabaVisual, LangLensVisual } from "@/components/project-visuals"
+import { site } from "@/lib/site"
 
-import { motion } from "framer-motion"
-import { ExternalLink, Github } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
+type Project = {
+  title: string
+  kind: string
+  summary: string
+  points: string[]
+  stack: string[]
+  githubUrl: string
+  liveUrl?: string
+  visual: React.ReactNode
+}
 
-const projects = [
+const projects: Project[] = [
   {
-    title: "Portfolio Website with Dark Mode & Animations",
-    description:
-      "A personal portfolio website to showcase skills and projects, built with modern UI design, dark mode, and smooth animations.",
-    image: "/port.png?height=300&width=500",
-    technologies: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
-    
-    githubUrl: "https://github.com/Fawaz-devs/Portfolio.git",
-    featured: true,
+    title: "ATLAS — RAG Knowledge Assistant",
+    kind: "AI · Full stack",
+    summary:
+      "Upload your documents and ask questions about them. ATLAS answers from the passages it retrieves and cites where each answer came from.",
+    points: [
+      "Ingestion pipeline that chunks documents and stores semantic embeddings in ChromaDB",
+      "Retrieval + generation with LangChain and Hugging Face models, returning answers with source attribution",
+      "React/TypeScript front end on a FastAPI backend; deployed it and worked through CORS, dependency, memory and health-check issues",
+    ],
+    stack: ["React", "TypeScript", "FastAPI", "LangChain", "ChromaDB", "Hugging Face"],
+    githubUrl: "https://github.com/Fawaz-devs/ATLAS-AI",
+    liveUrl: "https://atlasaibyfawaz.vercel.app/",
+    visual: <AtlasVisual />,
   },
   {
-    title: "RESTful API for E-Commerce",
-    description:
-      "A scalable and secure RESTful API for an e-commerce platform featuring user authentication, product management, cart, and order processing.",
-    image: "/placeholder.jpg?height=300&width=500",
-    technologies: ["FastAPI", "PostgreSQL", "SQLAlchemy", "JWT", "Docker", "Render"],
-    liveUrl: "https://taskmanager-demo.vercel.app",
-    githubUrl: "https://github.com/Fawaz-devs/RESTful-API-for-E-Commerce.git",
-    featured: true,
+    title: "CABA — Cognitive Attendance & Behaviour Analysis",
+    kind: "Computer vision",
+    summary:
+      "Takes attendance from a live camera feed and measures how engaged people are, using face recognition and emotion analysis.",
+    points: [
+      "Face enrollment and recognition pipeline with OpenCV and face_recognition",
+      "Real-time emotion detection with DeepFace to estimate attentiveness",
+      "Flask app with login, attendance records and face-count views",
+    ],
+    stack: ["Python", "Flask", "OpenCV", "DeepFace", "NumPy"],
+    githubUrl: "https://github.com/Fawaz-devs/COGNITIVE-ATTENDANCE-AND-BEHAVIOUR-ANALYSIS",
+    visual: <CabaVisual />,
   },
   {
-    title: "AI-Powered Developer Assistant",
-    description:
-      "A full-stack application that helps developers generate, explain, and refactor code using OpenAI's GPT API, with a responsive and interactive frontend.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "FastAPI", "TypeScript", "OpenAI API", "MongoDB", "Tailwind CSS"],
-    liveUrl: "https://weather-dashboard-demo.vercel.app",
-    githubUrl: "https://github.com/Fawaz-devs/FullStack-AI-Application.git",
-    featured: false,
+    title: "E-Commerce REST API",
+    kind: "Backend",
+    summary:
+      "The backend for an online store: auth, product catalogue, per-user carts and full order processing.",
+    points: [
+      "JWT authentication with role-based admin routes for product management",
+      "Cart and order flow backed by PostgreSQL through SQLAlchemy",
+      "Stripe payments; containerised with Docker and served by Uvicorn",
+    ],
+    stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "JWT", "Stripe", "Docker"],
+    githubUrl: "https://github.com/Fawaz-devs/RESTful-API-for-E-Commerce",
+    visual: <ApiVisual />,
+  },
+  {
+    title: "AI Developer Assistant",
+    kind: "Full stack · LLM",
+    summary:
+      "A web app that generates, explains and refactors code from plain-English prompts.",
+    points: [
+      "React + TypeScript interface with input panels and state management",
+      "FastAPI service wrapping the OpenAI API with structured prompts",
+      "Prompt and response history logged to MongoDB",
+    ],
+    stack: ["React", "TypeScript", "FastAPI", "OpenAI API", "MongoDB"],
+    githubUrl: "https://github.com/Fawaz-devs/FullStack-AI-Application",
+    visual: <AssistantVisual />,
   },
   {
     title: "LANG-LENS",
-    description:
-      " This project is a simple Optical Character Recognition (OCR) tool that extracts text from images and allows the user to search for keywords within the extracted text. The application supports both English and Hindi text recognition using the easyocr library",
-    image: "/Langlens.png?height=300&width=500",
-    technologies: ["Streamlit", "OCR Model", "PIL", "Numpy", "Regex"],
-    liveUrl: "https://johndoe-portfolio.vercel.app",
-    githubUrl: "https://github.com/Fawaz-devs/hindi-english-ocr.git",
-    featured: false,
+    kind: "OCR · NLP",
+    summary:
+      "Pulls text out of photos and scans in English and Hindi, then lets you search it.",
+    points: [
+      "Bilingual text extraction with EasyOCR",
+      "Keyword search with highlighted matches in the extracted text",
+      "One-click JSON export for storing digitised documents",
+    ],
+    stack: ["Python", "Streamlit", "EasyOCR", "Pillow", "Regex"],
+    githubUrl: "https://github.com/Fawaz-devs/hindi-english-ocr",
+    visual: <LangLensVisual />,
   },
-  {
-    title: "CABA: Cognitive Attendance And Behaviour Analysis",
-    description:
-      "Developed a Analysis system by Integrating face recgonition and emotion analysis that tracks the engagement of people during the event and also takes their behaviour inputs to understand the situation , helping in preventing threats, teacher student engagement , etc.. ",
-    image: "/CABA.png?height=300&width=500",
-    technologies: ["Flask", "Flask-login", "OpenCV", "Face Recognition", "DeepFace", "Pickle", "Numpy", "OS"],
-    liveUrl: "https://blog-platform-demo.vercel.app",
-    githubUrl: "https://github.com/Fawaz-devs/COGNITIVE-ATTENDANCE-AND-BEHAVIOUR-ANALYSIS.git",
-    featured: false,
-  },
- 
 ]
 
 export function ProjectsSection() {
-  const featuredProjects = projects.filter((project) => project.featured)
-  const otherProjects = projects.filter((project) => !project.featured)
-
   return (
-    <section id="projects" className="py-20 px-4 bg-gray-50 dark:bg-gray-800/50">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            My <span className="gradient-text">Projects</span>
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Here are some of my recent projects that showcase my skills and passion for creating innovative web
-            solutions.
-          </p>
-        </motion.div>
+    <section id="work" className="border-t border-border px-4 py-24 sm:px-6 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading label="Selected work" title="Things I’ve built">
+          A mix of web platforms, APIs and applied machine learning. Each one is on GitHub if you want to read the code.
+        </SectionHeading>
 
-        {/* Featured Projects */}
-        <div className="mb-16">
-          <motion.h3
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-2xl font-bold mb-8"
-          >
-            Featured Projects
-          </motion.h3>
-          <div className="grid lg:grid-cols-2 gap-8">
-            {featuredProjects.map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} featured />
-            ))}
-          </div>
+        <div className="space-y-24 md:space-y-32">
+          {projects.map((p, i) => (
+            <ProjectRow key={p.title} project={p} index={i} />
+          ))}
         </div>
 
-        {/* Other Projects */}
-        <div>
-          <motion.h3
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-2xl font-bold mb-8"
-          >
-            Other Projects
-          </motion.h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {otherProjects.map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} />
-            ))}
+        <Reveal className="mt-24 flex flex-col gap-4 rounded-lg border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between md:mt-32">
+          <div>
+            <p className="font-medium">And this site.</p>
+            <p className="text-sm text-muted-foreground">Next.js, TypeScript, Tailwind CSS and Framer Motion, deployed on Vercel.</p>
           </div>
-        </div>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary"
+          >
+            <span className="link">More on GitHub</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
+        </Reveal>
       </div>
     </section>
   )
 }
 
-function ProjectCard({
-  project,
-  index,
-  featured = false,
-}: {
-  project: (typeof projects)[0]
-  index: number
-  featured?: boolean
-}) {
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const flip = index % 2 === 1
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -5 }}
-      className="group"
-    >
-      <Card className="h-full overflow-hidden hover:shadow-xl transition-all duration-300">
-        <div className="relative overflow-hidden">
-          <Image
-            src={project.image || "/placeholder.svg"}
-            alt={project.title}
-            width={500}
-            height={300}
-            className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
-              {/*<Button size="sm" variant="secondary" asChild>
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="h-4 w-4 mr-2" />
-                  Live Demo
-                </a>
-              </Button>*/}
-            <Button size="sm" variant="secondary" asChild>
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                <Github className="h-4 w-4 mr-2" />
-                Code
-              </a>
-            </Button>
-          </div>
+    <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14 [&>*]:min-w-0">
+      <Reveal className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>{project.visual}</Reveal>
+
+      <Reveal delay={0.08} className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+        <p className="label mb-3">
+          <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>
+          <span className="mx-2" aria-hidden>·</span>
+          {project.kind}
+        </p>
+        <h3 className="text-2xl font-semibold leading-tight md:text-3xl">{project.title}</h3>
+        <p className="mt-4 leading-relaxed text-muted-foreground">{project.summary}</p>
+
+        <ul className="mt-6 space-y-2.5 text-[15px]">
+          {project.points.map((pt) => (
+            <li key={pt} className="flex gap-3">
+              <span className="mt-[0.6rem] h-1 w-3 shrink-0 rounded-full bg-primary" aria-hidden />
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13px] text-muted-foreground" aria-label="Tech stack">
+          {project.stack.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+
+        <div className="mt-7 flex flex-wrap gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              aria-label={`Open the live demo of ${project.title}`}
+            >
+              Live demo
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+          )}
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary"
+            aria-label={`View ${project.title} source on GitHub`}
+          >
+            <Github className="h-4 w-4" aria-hidden />
+            View source
+          </a>
         </div>
-        <CardContent className="p-6">
-          <h4 className="text-xl font-bold mb-3 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-200">
-            {project.title}
-          </h4>
-          <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed">{project.description}</p>
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <span key={tech} className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs font-medium">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+      </Reveal>
+    </article>
   )
 }
